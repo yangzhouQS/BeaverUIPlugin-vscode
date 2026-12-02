@@ -138,7 +138,7 @@ npm run generate
 | :-- | :-: | :-- |
 | 组件标签数据 | 106 | 数据集 + `component.ts` 注册表自动映射 |
 | API 成员（属性/事件/插槽） | 2275 | 文档站 API 表 |
-| 代码片段 | 96 | 上游迁移 64 + 官方示例提取 32 |
+| 代码片段 | 106 | 全标签覆盖（含子组件与套件） |
 | 指令 | 34 | v-loading / v-auto-tip / v-highlight-query / v-infinite-scroll |
 
 ### 基础组件
@@ -301,7 +301,7 @@ npm run generate
 | `src/extension.ts` | 插件入口：补全 / Hover 提供器（与组件数据解耦） |
 | `src/components/` | **生成文件**：每个 `b-*` 标签一个数据文件 + `index.ts` 清单 |
 | `src/beaver-directives.ts` | **生成文件**：指令数据（v-loading / v-auto-tip / v-highlight-query / v-infinite-scroll） |
-| `snippets/template.code-snippets` | **生成文件**：96 条代码片段 |
+| `snippets/template.code-snippets` | **生成文件**：106 条代码片段（与组件注册表一一对应） |
 | `data/` | 数据集快照（`beaver-ui@1.0.1.json`）与来源配置（`source.json`） |
 | `scripts/generate-data.mjs` | 数据集 → 组件数据生成器 |
 | `scripts/generate-snippets.mjs` | snippets 重生成器（上游迁移 + demo 提取） |

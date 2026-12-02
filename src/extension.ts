@@ -2,37 +2,69 @@ import * as vscode from 'vscode';
 import { markdownString } from './utils/template';
 import components from './components';
 import { directives } from './beaver-directives';
+import { cssVariables, componentCssVariables, getAllCssVariables } from './css-variables';
+import { functionalApis } from './functional-api';
+
+/** 插入模式：template = Vue 模板语法；tsx = Vue JSX（TSX）语法 */
+type InsertMode = 'template' | 'tsx';
+
+/** 事件名 → JSX 处理器属性名：query-change → onQueryChange */
+const handlerName = (evt: string) =>
+    'on' + evt.split('-').map(cap).join('');
+
+const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
 
 /**
  * 生成属性 / 事件 / 指令的 CompletionItem 列表
  * sortOffset 用于把指令排在组件属性之后
  */
-const renderCompletionItems = (data: any[], isEvent: boolean = false, sortOffset: number = 0) => {
-    return data.map((item: any, index: number) => {
+const renderCompletionItems = (data: any[], isEvent: boolean = false, sortOffset: number = 0, mode: InsertMode = 'template') => {
+    // TSX 形态不支持自定义指令（v-loading 等），跳过
+    const list = mode === 'tsx' && !isEvent ? data.filter((item: any) => !item.key.startsWith('v-')) : data;
+    return list.map((item: any, index: number): vscode.CompletionItem | undefined => {
         const key = isEvent ? item.key.replace('@', '') : item.key;
         const instance = new vscode.CompletionItem(`${item.key}⚡`, vscode.CompletionItemKind.Property);
 
         let insertText = '';
         const placeholder = '${1:value}';
 
-        if (isEvent) {
-            // 事件：@ 已由用户输入，插入文本不再带 @
-            insertText = `${key}="${placeholder}"`;
-        } else if (key.startsWith('v-')) {
-            // 指令和 v-model 系列不需要补前缀
-            insertText = `${key}="${placeholder}"`;
-        } else if (item.values && item.values.length) {
-            // 枚举属性：字符串值直接写属性，占位符给出可选值片段
-            insertText = `${key}="\${1|${item.values.join(',')}|}"`;
-        } else if (/^boolean\b/.test(String(item.type))) {
-            // 布尔属性：v-bind + true/false 选择片段
-            insertText = `:${key}="\${1|true,false|}"`;
-        } else if (/^string\b/.test(String(item.type))) {
-            // 字符串属性：直接写属性
-            insertText = `${key}="${placeholder}"`;
+        if (mode === 'tsx') {
+            // TSX（Vue JSX）形态
+            if (isEvent) {
+                const handler = handlerName(key);
+                insertText = `${handler}={${placeholder}}`;
+            } else if (key.startsWith('v-')) {
+                return undefined; // 指令在 TSX 中不支持，跳过
+            } else if (item.values && item.values.length) {
+                insertText = `${key}="${placeholder}"`;
+            } else if (/^boolean\b/.test(String(item.type))) {
+                insertText = `${key}`;
+            } else if (/^string\b/.test(String(item.type))) {
+                insertText = `${key}="${placeholder}"`;
+            } else {
+                insertText = `${key}={${placeholder}}`;
+            }
         } else {
-            // 其余（number / object / function 等）视为 v-bind
-            insertText = `:${key}="${placeholder}"`;
+            // Vue 模板形态
+            if (isEvent) {
+                // 事件：@ 已由用户输入，插入文本不再带 @
+                insertText = `${key}="${placeholder}"`;
+            } else if (key.startsWith('v-')) {
+                // 指令和 v-model 系列不需要补前缀
+                insertText = `${key}="${placeholder}"`;
+            } else if (item.values && item.values.length) {
+                // 枚举属性：字符串值直接写属性，占位符给出可选值片段
+                insertText = `${key}="\${1|${item.values.join(',')}|}"`;
+            } else if (/^boolean\b/.test(String(item.type))) {
+                // 布尔属性：v-bind + true/false 选择片段
+                insertText = `:${key}="\${1|true,false|}"`;
+            } else if (/^string\b/.test(String(item.type))) {
+                // 字符串属性：直接写属性
+                insertText = `${key}="${placeholder}"`;
+            } else {
+                // 其余（number / object / function 等）视为 v-bind
+                insertText = `:${key}="${placeholder}"`;
+            }
         }
 
         instance.insertText = new vscode.SnippetString(insertText);
@@ -40,7 +72,7 @@ const renderCompletionItems = (data: any[], isEvent: boolean = false, sortOffset
         instance.sortText = String(sortOffset + index).padStart(3, '0');
         instance.documentation = new vscode.MarkdownString(markdownString(item, isEvent ? '事件' : '属性'));
         return instance;
-    });
+    }).filter((x): x is vscode.CompletionItem => x !== undefined);
 };
 
 /**
@@ -83,7 +115,7 @@ export function getLinePrefix(document: vscode.TextDocument, position: vscode.Po
 /**
  * 根据行前缀计算代码提示，返回 CompletionItem 列表（导出以便单元测试）
  */
-export function provideCompletions(linePrefix: string): vscode.CompletionItem[] | undefined {
+export function provideCompletions(linePrefix: string, mode: InsertMode = 'template'): vscode.CompletionItem[] | undefined {
     for (const component of components) {
         // 光标必须处于该组件未闭合的标签内
         const inTag = new RegExp(`<${component.key}(?=[\\s/>]|$)[^<>]*$`, 'i').test(linePrefix);
@@ -167,6 +199,7 @@ export function provideHoverMarkdown(linePrefix: string, word: string): vscode.M
 }
 
 export function activate(context: vscode.ExtensionContext) {
+    // Vue 模板 / HTML：标记形态
     context.subscriptions.push(
         vscode.languages.registerCompletionItemProvider(
             ['html', 'vue'],
@@ -195,6 +228,64 @@ export function activate(context: vscode.ExtensionContext) {
                 return new vscode.Hover(markdown);
             }
         })
+    );
+
+    // 函数式 API 补全：.ts / .tsx / .jsx / .vue script 中输入 BMessage. / BNotification. / BMessageBox. 时
+    const functionalApiLanguages = ['typescript', 'javascript', 'typescriptreact', 'javascriptreact', 'vue'];
+    context.subscriptions.push(
+        vscode.languages.registerCompletionItemProvider(
+            functionalApiLanguages,
+            {
+                provideCompletionItems(document: vscode.TextDocument, position: vscode.Position) {
+                    const linePrefix = document.lineAt(position).text.substring(0, position.character);
+                    const match = linePrefix.match(/\b(BMessage|BNotification|BMessageBox)\.$/);
+                    if (!match) {
+                        return undefined;
+                    }
+                    const api = functionalApis.find((a) => a.object === match[1]);
+                    if (!api) {
+                        return undefined;
+                    }
+                    return api.methods.map((method, index) => {
+                        const instance = new vscode.CompletionItem(`${method.name}⚡`, vscode.CompletionItemKind.Method);
+                        instance.insertText = new vscode.SnippetString(`${method.name}(${method.signature.replace(/^[^(]*\(/, '${1:').replace(/\)$/, ')}\n$2')}$0)`.replace(/\$\{1:/, '${1:').replace(/\)\n\$2\)$/, ')$0)'));
+                        // 简化：直接用方法名 + 第一参数占位
+                        instance.insertText = new vscode.SnippetString(`${method.name}($1)`);
+                        instance.sortText = String(index).padStart(3, '0');
+                        instance.detail = method.signature;
+                        instance.documentation = new vscode.MarkdownString(`**${api.description}** ${method.description}`);
+                        return instance;
+                    });
+                }
+            },
+            '.'
+        )
+    );
+
+    // CSS 变量补全：.css / .scss / .less / .vue / .html 中输入 --b- 时
+    const cssVarLanguages = ['css', 'scss', 'less', 'vue', 'html'];
+    context.subscriptions.push(
+        vscode.languages.registerCompletionItemProvider(
+            cssVarLanguages,
+            {
+                provideCompletionItems(document: vscode.TextDocument, position: vscode.Position) {
+                    const linePrefix = document.lineAt(position).text.substring(0, position.character);
+                    // 只在 --b- 前缀下触发（CSS 变量以 --b- 开头）
+                    if (!/--b?-?[\w-]*$/.test(linePrefix)) {
+                        return undefined;
+                    }
+                    return cssVariables.map((v) => {
+                        const instance = new vscode.CompletionItem(v.name, vscode.CompletionItemKind.Variable);
+                        instance.insertText = v.name;
+                        instance.detail = `${v.value}  ·  ${v.group}`;
+                        instance.documentation = new vscode.MarkdownString(`**\`${v.name}\`**\n\n默认值：\`${v.value}\`\n\n分组：${v.group}`);
+                        return instance;
+                    });
+                }
+            },
+            '-',
+            'b'
+        )
     );
 }
 

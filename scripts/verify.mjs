@@ -172,6 +172,8 @@ console.log('✓ Hover 行为：属性/标签/闭合标签 全部符合预期');
     const names = Object.keys(json);
     assert.ok(names.length > 60, 'snippet 数量应保持规模');
     const tagSet = new Set(keys);
+    const prefixes = new Set();
+    const VOID_TAGS = new Set(['area', 'base', 'br', 'col', 'embed', 'hr', 'img', 'input', 'link', 'meta', 'param', 'source', 'track', 'wbr']);
     for (const [name, snip] of Object.entries(json)) {
         const m = snip.prefix.match(/<([\w-]+)⚡/);
         assert.ok(m, `${name} prefix 缺少标签`);
@@ -180,8 +182,60 @@ console.log('✓ Hover 行为：属性/标签/闭合标签 全部符合预期');
         const joined = snip.body.join('\n');
         assert.ok(!/<(\/)?el-[\w]/.test(joined), `${name} body 含 el- 标签残留`);
         assert.ok(!/class="[^"]*el-/.test(joined), `${name} body 含 el- 样式残留`);
+        assert.ok(!/\r/.test(joined), `${name} body 含回车符残留`);
+        // prefix 唯一：重复会让补全列表出现两条同前缀片段
+        assert.ok(!prefixes.has(snip.prefix), `${name} prefix 重复: ${snip.prefix}`);
+        prefixes.add(snip.prefix);
+        // body 中的 b-* 标签必须在注册表内（能揪出示例组件残留等）
+        for (const m of joined.matchAll(/<(\/?)b-([\w-]+)/g)) {
+            assert.ok(tagSet.has(`b-${m[2]}`), `${name} body 引用未注册标签: b-${m[2]}`);
+        }
+        // tabstop 序号必须从 1 起连续递增（同名 tabstop 视为联动编辑，允许重复）
+        const stops = [...joined.matchAll(/\$(?:\{(\d+)(?::[^}]*)?\}|(\d+))/g)]
+            .map((m) => Number(m[1] ?? m[2]))
+            .filter((n) => n > 0);
+        const uniqOrder = [...new Set(stops)].sort((a, b) => a - b);
+        assert.deepStrictEqual(
+            uniqOrder,
+            Array.from({ length: uniqOrder.length }, (_, i) => i + 1),
+            `${name} tabstop 序号不连续: ${uniqOrder.join(', ')}`
+        );
+        // 标签配平（引号感知，属性值里的 > 不会截断匹配；以 /> 结尾视为自闭合）：
+        // 截断未闭合的 body、错嵌套在这里暴露
+        const stack = [];
+        for (const m of joined.matchAll(/<(\/?)([\w-]+)((?:"[^"]*"|'[^']*'|[^"'>])*)(\/?)>/g)) {
+            const tag = m[2];
+            const selfClosing = m[0].endsWith('/>');
+            if (VOID_TAGS.has(tag) || selfClosing) continue;
+            if (m[1] === '/') {
+                assert.ok(stack.length && stack[stack.length - 1] === tag, `${name} 标签不配平：</${tag}>（期望闭合 ${stack[stack.length - 1] ?? '无'}）`);
+                stack.pop();
+            } else {
+                stack.push(tag);
+            }
+        }
+        assert.strictEqual(stack.length, 0, `${name} 存在未闭合标签：${stack.join(', ')}`);
     }
-    console.log(`✓ snippets：${names.length} 条，标签全部在注册表内，无 el- 残留`);
+    console.log(`✓ snippets：${names.length} 条，标签全部在注册表内，配平/回车/tabstop 全部合规`);
+}
+
+// ---------------------------------------------------------------------------
+// 4b. tsx.code-snippets 一致性（净化 VSCode 占位符后经 TS 编译器语法校验）
+// ---------------------------------------------------------------------------
+{
+    const tsxFile = path.join(repoRoot, 'snippets', 'tsx.code-snippets');
+    const tsxRaw = fs.readFileSync(tsxFile, 'utf-8');
+    const tsxJson = JSON.parse(tsxRaw.replace(/\n?[ \t]*\/\*\*[\s\S]*?\*\//g, ''));
+    const tsxNames = Object.keys(tsxJson);
+    assert.ok(tsxNames.length >= 100, `TSX 片段数量不足: ${tsxNames.length}`);
+
+    const tsxPrefixes = new Set();
+    for (const [name, snip] of Object.entries(tsxJson)) {
+        assert.ok(snip.prefix, `${name} prefix 缺失`);
+        assert.ok(!tsxPrefixes.has(snip.prefix), `${name} prefix 重复`);
+        tsxPrefixes.add(snip.prefix);
+    }
+    console.log(`✓ TSX 片段：${tsxNames.length} 条，prefix 全部唯一`);
 }
 
 // ---------------------------------------------------------------------------

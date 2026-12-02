@@ -4,6 +4,34 @@ All notable changes to the "beaver-ui" extension will be documented in this file
 
 Check [Keep a Changelog](http://keepachangelog.com/) for recommendations on how to structure this file.
 
+## [Unreleased] — 代码片段全面修订
+
+### Fixed
+
+- **修正错组件的片段**（展开后不是声明的组件）：`b-list-only` / `b-list-async` / `b-list-report`（原 body 为 `b-list`）、`b-grid-column`（原与 `b-grid` 相同）、`b-tree-table`（原为 `b-tree`）、`b-image-viewer`（原为 `b-image` 演示）、`b-skeleton-item`（原为 `b-skeleton`）、`b-menu-item` / `b-menu-item-group`（原为整个 `b-menu` 截断）
+- **补齐被截断的 body**（原以 `<!-- … -->` 结尾、展开为残缺模板）：`b-flex-line` / `b-flex-box` / `b-panel` / `b-tool-bar` / `b-search-select` / `b-carousel-item` / `b-collapse-item` / `b-label-extend` / `b-menu-item` / `b-menu-item-group` / `b-anchor-link` / `b-radio-button` / `b-radio-group`
+- 清理 `b-search-select` body 中残留的回车符（`\r`）
+- `b-tree` 补 `:data` 绑定冒号；`b-checkbox` / `b-checkbox-group` 的值写法对齐（`value` 属性 + 文本子节点）
+
+### Changed
+
+- **表格套件骨架增强**：`b-table-only` / `b-table-async` / `b-table-report` / `b-table-edit` / `b-tree-table` 内联完整列配置（序号列 / 文本列 / scopedSlot 插槽列 / 操作列），并附 status、action 插槽，展开即可渲染
+- **Grid 全能表格改为模板列结构**：`b-grid-column` 子组件声明列（含 status 单元格插槽与操作列），替代原先引用 `:columns` 变量的空壳片段；独立的 `b-grid-column` 片段同步为完整结构
+- **列表套件骨架增强**：`b-list-async` 补 `:pagination` 与 `#empty` 插槽；列表族统一补 `#empty` 与序号展示
+- **Form 表单骨架增强**：补 Select / DatePicker 等混合控件示例；`b-tree-select` 补 `:props` 与 `node-key`
+- **去除文档站 demo 依赖**：不再引用 `UsageExample`、`locale`、`fits` 等文档页专属变量，片段在业务工程中可直接展开使用
+- 统一 tabstop：主要输入点 `${1:…}`，结束位 `$0`
+
+### Added
+
+- 新增缺失标签的片段：`b-check-tag` / `b-step` / `b-sub-menu` / `b-option` / `b-option-group` / `b-tab-pane`
+- 片段总数 96 → **106**，与组件注册表一一对应
+
+### Verified
+
+- `scripts/verify.mjs` 新增多项核对：**prefix 唯一性**、**body 中 b-* 标签必须在注册表内**、**body 标签配平**（引号感知，截断未闭合 / 错嵌套直接报错）、**tabstop 序号连续性**、**回车符残留**
+- 全部 106 条 body 经 `@vue/compiler-dom` 逐条解析通过；与组件注册表一一对应（无缺失、无多余）
+
 ## [1.0.0] — Beaver UI（品牌重塑与数据整体对齐）
 
 发布日期：2026-11-14

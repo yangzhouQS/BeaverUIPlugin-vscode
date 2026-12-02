@@ -37,6 +37,10 @@
             {
                 "language": "html",
                 "path": "./snippets/template.code-snippets"
+            },
+            {
+                "language": "typescriptreact",
+                "path": "./snippets/tsx.code-snippets"
             }
         ]
     },
@@ -49,7 +53,7 @@
         "lint": "eslint src",
         "test": "vscode-test",
         "verify": "node scripts/verify.mjs",
-        "generate": "node scripts/generate-data.mjs && node scripts/generate-snippets.mjs --skip-upstream"
+        "generate": "node scripts/generate-data.mjs && node scripts/generate-snippets.mjs --skip-upstream && node scripts/build-tsx-snippets.mjs"
     },
     "devDependencies": {
         "@types/mocha": "^10.0.9",

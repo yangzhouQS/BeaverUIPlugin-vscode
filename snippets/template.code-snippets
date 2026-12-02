@@ -6,10 +6,9 @@
         "prefix": "<b-button-group⚡",
         "body": [
             "<b-button-group>",
-            "    <b-button type=\"primary\" :icon=\"ArrowLeft\">Previous Page</b-button>",
-            "    <b-button type=\"primary\">",
-            "        Next Page<b-icon class=\"b-icon--right\"><ArrowRight /></b-icon>",
-            "    </b-button>",
+            "    <b-button>上一步</b-button>",
+            "    <b-button type=\"primary\">下一步</b-button>",
+            "    <b-button disabled>重置</b-button>",
             "</b-button-group>"
         ],
         "description": "Button 按钮组"
@@ -17,37 +16,37 @@
     "Button 按钮": {
         "prefix": "<b-button⚡",
         "body": [
-            "<b-button>${1:Default}</b-button>"
+            "<b-button type=\"primary\">${1:按钮文字}</b-button>"
         ],
         "description": "Button 按钮"
     },
     "Icon 图标": {
         "prefix": "<b-icon⚡",
         "body": [
-            "<b-icon size=\"20px\" color=\"#00f\">",
+            "<b-icon size=\"20px\" color=\"var(--b-color-primary)\">",
             "    <Edit />",
             "</b-icon>"
         ],
-        "description": "Icon 图标"
+        "description": "Icon 图标（内容为 @cs/beaver-icons-vue 图标组件，需自行引入）"
     },
     "Link 链接": {
         "prefix": "<b-link⚡",
         "body": [
-            "<b-link href=\"${2:https://element-plus.org}\" target=\"_blank\">${1:default}</b-link>"
+            "<b-link type=\"primary\" :underline=\"false\" href=\"${1:https://}\">${2:链接文字}</b-link>"
         ],
         "description": "Link 链接"
     },
     "Text 文本": {
         "prefix": "<b-text⚡",
         "body": [
-            "<b-text type=\"primary\">Primary</b-text>"
+            "<b-text type=\"primary\">${1:文本内容}</b-text>"
         ],
         "description": "Text 文本"
     },
     "Scrollbar 滚动条": {
         "prefix": "<b-scrollbar⚡",
         "body": [
-            "<b-scrollbar height=\"400px\">",
+            "<b-scrollbar height=\"240px\">",
             "    <p v-for=\"item in 20\" :key=\"item\" class=\"scrollbar-demo-item\">{{ item }}</p>",
             "</b-scrollbar>"
         ],
@@ -56,14 +55,17 @@
     "Space 间距": {
         "prefix": "<b-space⚡",
         "body": [
-            "<b-space :size=\"20\">$1</b-space>"
+            "<b-space wrap :size=\"12\">",
+            "    <b-button type=\"primary\">新增</b-button>",
+            "    <b-button>导出</b-button>",
+            "</b-space>"
         ],
         "description": "Space 间距"
     },
     "Divider 分割线": {
         "prefix": "<b-divider⚡",
         "body": [
-            "<b-divider />"
+            "<b-divider />$0"
         ],
         "description": "Divider 分割线"
     },
@@ -74,11 +76,9 @@
     "Row 布局": {
         "prefix": "<b-row⚡",
         "body": [
-            "<b-row :gutter=\"20\">",
-            "    <b-col :span=\"6\">A</b-col>",
-            "    <b-col :span=\"6\">B</b-col>",
-            "    <b-col :span=\"6\">C</b-col>",
-            "    <b-col :span=\"6\">D</b-col>",
+            "<b-row :gutter=\"12\">",
+            "    <b-col :span=\"12\">$1</b-col>",
+            "    <b-col :span=\"12\">$2</b-col>",
             "</b-row>"
         ],
         "description": "Row 布局"
@@ -86,45 +86,46 @@
     "Col 布局": {
         "prefix": "<b-col⚡",
         "body": [
-            "<b-col :span=\"${1:6}\"></b-col>"
+            "<b-col :span=\"${1:12}\">",
+            "    $0",
+            "</b-col>"
         ],
         "description": "Col 布局"
     },
     "FilterItem 筛选项": {
         "prefix": "<b-filter-item⚡",
         "body": [
-            "  <div style=\"max-width: 420px\">",
-            "    <!-- v-slot=\"{ id }\" 透出关联 id，绑定到控件后点击标签即可聚焦（a11y 关联） -->",
-            "    <b-filter-item label=\"项目名称\" :label-width=\"90\" v-slot=\"{ id }\">",
-            "      <b-input :id=\"id\" placeholder=\"请输入项目名称\" clearable />",
-            "    </b-filter-item>",
-            "    <b-filter-item label=\"这是一个很长的标签文本示例\" :label-width=\"90\" v-slot=\"{ id }\">",
-            "      <b-select :id=\"id\" placeholder=\"请选择\" />",
-            "    </b-filter-item>",
-            "  </div>"
+            "<b-filter-item label=\"${1:关键词}\" label-width=\"80px\" v-slot=\"{ id }\">",
+            "    <b-input :id=\"id\" v-model=\"form.keyword\" placeholder=\"请输入\" clearable />",
+            "</b-filter-item>"
         ],
-        "description": "FilterItem 筛选项 · beaver-ui 新增组件（官方示例：基础用法）"
+        "description": "FilterItem 筛选项（v-slot 透出关联 id，绑定到控件后点击标签即可聚焦）"
     },
     "FlexLine 左右分栏": {
         "prefix": "<b-flex-line⚡",
         "body": [
-            "  <div>",
-            "    <b-flex-line :gap=\"10\">",
-            "      <div class=\"demo-area\">左区（默认 50%）</div>",
-            "      <template #right>",
-            "        <div class=\"demo-area\">右区（占满剩余，内容右对齐）</div>"
+            "<b-flex-line left-width=\"50%\">",
+            "    <div>左区内容</div>",
+            "    <template #right>",
+            "        <div>右区内容</div>",
+            "    </template>",
+            "</b-flex-line>"
         ],
-        "description": "FlexLine 左右分栏 · beaver-ui 新增组件（官方示例：基础用法）"
+        "description": "FlexLine 左右分栏"
     },
     "FlexBox 弹性布局": {
         "prefix": "<b-flex-box⚡",
         "body": [
-            "  <div class=\"flex-box-demo\">",
-            "    <b-flex-box :item-num=\"2\" :item-config=\"config\" height=\"280px\">",
-            "      <template #item-1>",
-            "        <div class=\"pane pane-fluid\">流体区（flex: 1）</div>"
+            "<b-flex-box :item-num=\"2\" height=\"280px\">",
+            "    <template #item-1>",
+            "        <div>分区一</div>",
+            "    </template>",
+            "    <template #item-2>",
+            "        <div>分区二</div>",
+            "    </template>",
+            "</b-flex-box>"
         ],
-        "description": "FlexBox 弹性布局 · beaver-ui 新增组件（官方示例：基础用法）"
+        "description": "FlexBox 弹性布局（可用 :item-config 配置分区宽度 / 固定 / 内边距）"
     },
 
     /**
@@ -133,56 +134,291 @@
     "Tabs 标签页": {
         "prefix": "<b-tabs⚡",
         "body": [
-            "<b-tabs v-model=\"activeName\" @tab-click=\"handleClick\">",
-            "    <b-tab-pane label=\"User\" name=\"first\">User</b-tab-pane>",
-            "    <b-tab-pane label=\"Config\" name=\"second\">Config</b-tab-pane>",
-            "    <b-tab-pane label=\"Role\" name=\"third\">Role</b-tab-pane>",
-            "    <b-tab-pane label=\"Task\" name=\"fourth\">Task</b-tab-pane>",
+            "<b-tabs v-model=\"${1:activeName}\" type=\"border-card\">",
+            "    <b-tab-pane label=\"用户\" name=\"first\">用户管理</b-tab-pane>",
+            "    <b-tab-pane label=\"配置\" name=\"second\">配置管理</b-tab-pane>",
             "</b-tabs>"
         ],
         "description": "Tabs 标签页"
     },
+    "Tab Pane 标签页项": {
+        "prefix": "<b-tab-pane⚡",
+        "body": [
+            "<b-tab-pane label=\"${1:标签名}\" name=\"${2:first}\">",
+            "    ${3:内容}",
+            "</b-tab-pane>"
+        ],
+        "description": "Tab Pane 标签页项（配合 b-tabs 使用）"
+    },
     "Box 盒子": {
         "prefix": "<b-box⚡",
         "body": [
-            "  <b-box>",
-            "    <p>默认 default 档位内边距的内容容器。</p>",
-            "    <p>Box 适合只需要盒子外观、不需要标题行的场景。</p>",
-            "  </b-box>"
+            "<b-box padding-size=\"default\" border>",
+            "    <p>盒子内容</p>",
+            "</b-box>"
         ],
-        "description": "Box 盒子 · beaver-ui 新增组件（官方示例：基础用法）"
+        "description": "Box 盒子"
     },
     "Panel 面板": {
         "prefix": "<b-panel⚡",
         "body": [
-            "  <UsageExample :code=\"code\">",
-            "    <!-- 灰底衬板：background 关闭时透出衬底色，白色背景效果一眼可辨 -->",
-            "    <div",
-            "      style=\"",
-            "        height: 220px;",
-            "        padding: 10px;",
-            "        background-color: var(--b-fill-color-light);",
-            "        border-radius: 6px;",
-            "      \"",
-            "    >",
-            "      <b-panel v-bind=\"props\">",
-            "        <p>标题行 + 内容区，内容区撑满剩余高度并可滚动。</p>",
-            "        <p v-for=\"i in 8\" :key=\"i\">第 {{ i }} 行内容——超出高度在内部滚动。</p>",
-            "      </b-panel>",
-            "    </div>",
-            "    <!-- … -->"
+            "<b-panel title=\"${1:面板标题}\" border>",
+            "    <template #tool>",
+            "        <b-button type=\"primary\" link>新增</b-button>",
+            "    </template>",
+            "    <p>面板内容</p>",
+            "</b-panel>"
         ],
-        "description": "Panel 面板 · beaver-ui 新增组件（官方示例：基础用法）"
+        "description": "Panel 面板"
     },
     "ToolBar 工具栏": {
         "prefix": "<b-tool-bar⚡",
         "body": [
-            "  <b-tool-bar :filter-gutter=\"8\" divider>",
+            "<b-tool-bar :filter-gutter=\"8\" divider>",
             "    <template #filter>",
-            "      <b-col :span=\"8\"><span>筛选条件一</span></b-col>",
-            "      <b-col :span=\"8\"><span>筛选条件二</span></b-col>"
+            "        <b-col :span=\"8\">",
+            "            <b-filter-item label=\"关键词\" label-width=\"80px\">",
+            "                <b-input v-model=\"form.keyword\" placeholder=\"请输入\" clearable />",
+            "            </b-filter-item>",
+            "        </b-col>",
+            "    </template>",
+            "    <template #tool>",
+            "        <b-button type=\"primary\" @click=\"onSearch\">查询</b-button>",
+            "        <b-button @click=\"onReset\">重置</b-button>",
+            "    </template>",
+            "</b-tool-bar>"
         ],
-        "description": "ToolBar 工具栏 · beaver-ui 新增组件（官方示例：基础用法）"
+        "description": "ToolBar 工具栏"
+    },
+
+    /**
+     * 表格套件
+     */
+    "TableOnly 表格（不分页）": {
+        "prefix": "<b-table-only⚡",
+        "body": [
+            "<b-table-only",
+            "    :table-data=\"rows\"",
+            "    :column-configs=\"[",
+            "        { attr: { type: 'index', label: '序号', width: 60 } },",
+            "        { attr: { prop: 'name', label: '名称', minWidth: 160 } },",
+            "        { attr: { prop: 'status', label: '状态', width: 100, scopedSlot: 'status' } },",
+            "        { attr: { label: '操作', width: 100, scopedSlot: 'action' } },",
+            "    ]\"",
+            "    :table-loading=\"loading\"",
+            "    height=\"320\"",
+            ">",
+            "    <template #status=\"{ row }\">",
+            "        <b-tag :type=\"row.status === 1 ? 'success' : 'info'\">",
+            "            {{ row.status === 1 ? '启用' : '停用' }}",
+            "        </b-tag>",
+            "    </template>",
+            "    <template #action=\"{ row }\">",
+            "        <b-button link type=\"primary\" @click=\"handleEdit(row)\">$0</b-button>",
+            "    </template>",
+            "</b-table-only>"
+        ],
+        "description": "TableOnly 表格（不分页，数组直出；列配置内联，插槽列用 scopedSlot 声明）"
+    },
+    "TableAsync 表格（服务端分页）": {
+        "prefix": "<b-table-async⚡",
+        "body": [
+            "<b-table-async",
+            "    ref=\"tableRef\"",
+            "    :table-data=\"tableData\"",
+            "    :column-configs=\"[",
+            "        { attr: { type: 'index', label: '序号', width: 60 } },",
+            "        { attr: { prop: 'name', label: '名称', minWidth: 160 } },",
+            "        { attr: { prop: 'status', label: '状态', width: 100, scopedSlot: 'status' } },",
+            "        { attr: { label: '操作', width: 100, scopedSlot: 'action' } },",
+            "    ]\"",
+            "    :input=\"{ take: 20, draw: 1 }\"",
+            "    auto-load",
+            "    @query-change=\"handleQueryChange\"",
+            ">",
+            "    <template #status=\"{ row }\">",
+            "        <b-tag :type=\"row.status === 1 ? 'success' : 'info'\">",
+            "            {{ row.status === 1 ? '启用' : '停用' }}",
+            "        </b-tag>",
+            "    </template>",
+            "    <template #action=\"{ row }\">",
+            "        <b-button link type=\"primary\" @click=\"handleEdit(row)\">$0</b-button>",
+            "    </template>",
+            "</b-table-async>"
+        ],
+        "description": "TableAsync 表格（服务端分页：query-change { skip, take } 协议，tableData 为 { result, count } 信封）"
+    },
+    "TableReport 表格（前端分页）": {
+        "prefix": "<b-table-report⚡",
+        "body": [
+            "<b-table-report",
+            "    :table-data=\"rows\"",
+            "    :column-configs=\"[",
+            "        { attr: { type: 'index', label: '序号', width: 60 } },",
+            "        { attr: { prop: 'name', label: '名称', minWidth: 160 } },",
+            "        { attr: { prop: 'status', label: '状态', width: 100, scopedSlot: 'status' } },",
+            "    ]\"",
+            "    :pagination=\"{ currentSize: 20, pageSizes: [20, 50, 100] }\"",
+            "    @page-change=\"handlePageChange\"",
+            "    height=\"320\"",
+            "/>"
+        ],
+        "description": "TableReport 表格（一次取全量、前端切片分页）"
+    },
+    "TableEdit 表格（可编辑）": {
+        "prefix": "<b-table-edit⚡",
+        "body": [
+            "<b-table-edit",
+            "    ref=\"tableRef\"",
+            "    :table-data=\"rows\"",
+            "    :column-configs=\"[",
+            "        { attr: { type: 'index', label: '序号', width: 60 } },",
+            "        { attr: { prop: 'name', label: '名称', minWidth: 160, editSlot: 'editName' } },",
+            "        { attr: { prop: 'remark', label: '备注', editRender: {} } },",
+            "        { attr: { prop: 'status', label: '状态', width: 100, scopedSlot: 'status' } },",
+            "    ]\"",
+            "    :keyboard-config=\"{ enabled: true }\"",
+            "    height=\"320\"",
+            ">",
+            "    <template #editName=\"{ row }\">",
+            "        <b-input v-model=\"row.name\" size=\"small\" />",
+            "    </template>",
+            "    <template #status=\"{ row }\">",
+            "        <b-tag :type=\"row.status === 1 ? 'success' : 'info'\">",
+            "            {{ row.status === 1 ? '启用' : '停用' }}",
+            "        </b-tag>",
+            "    </template>",
+            "</b-table-edit>"
+        ],
+        "description": "TableEdit 表格（可编辑：editSlot 自定义编辑器 / editRender 声明式渲染器 / rules 校验）"
+    },
+    "TreeTable 树形表格": {
+        "prefix": "<b-tree-table⚡",
+        "body": [
+            "<b-tree-table",
+            "    :table-data=\"treeData\"",
+            "    :column-configs=\"[",
+            "        { attr: { prop: 'name', label: '名称', minWidth: 200, treeNode: true } },",
+            "        { attr: { prop: 'status', label: '状态', width: 100, scopedSlot: 'status' } },",
+            "        { attr: { label: '操作', width: 100, scopedSlot: 'action' } },",
+            "    ]\"",
+            "    row-key=\"id\"",
+            "    :tree-config=\"{ children: 'children' }\"",
+            "    height=\"360\"",
+            ">",
+            "    <template #status=\"{ row }\">",
+            "        <b-tag :type=\"row.status === 1 ? 'success' : 'info'\">",
+            "            {{ row.status === 1 ? '启用' : '停用' }}",
+            "        </b-tag>",
+            "    </template>",
+            "</b-tree-table>"
+        ],
+        "description": "TreeTable 树形表格（treeNode 标记树形列；可用 tree-config.lazy + hasChild 懒加载）"
+    },
+
+    /**
+     * 列表套件
+     */
+    "List 列表（不分页）": {
+        "prefix": "<b-list⚡",
+        "body": [
+            "<b-list :data=\"items\" item-key=\"id\" height=\"260\">",
+            "    <template #item=\"{ row, index }\">",
+            "        <div>{{ index + 1 }}. {{ row.name }}</div>",
+            "    </template>",
+            "    <template #empty>",
+            "        <b-empty description=\"暂无数据\" />",
+            "    </template>",
+            "</b-list>"
+        ],
+        "description": "List 列表（单组件四模式：mode 缺省按数据形状自动推断）"
+    },
+    "ListOnly 列表（全量直出）": {
+        "prefix": "<b-list-only⚡",
+        "body": [
+            "<b-list-only :list-data=\"rows\" height=\"260\" fill wrap>",
+            "    <template #item=\"{ row }\">",
+            "        <b-box>{{ row.name }}</b-box>",
+            "    </template>",
+            "    <template #empty>",
+            "        <b-empty description=\"暂无数据\" />",
+            "    </template>",
+            "</b-list-only>"
+        ],
+        "description": "ListOnly 列表（全量直出；list-kit 旧协议兼容层）"
+    },
+    "ListAsync 列表（服务端分页）": {
+        "prefix": "<b-list-async⚡",
+        "body": [
+            "<b-list-async",
+            "    :list-data=\"listData\"",
+            "    :input=\"{ take: 20, draw: 1 }\"",
+            "    :pagination=\"{ currentSize: 20, pageSizes: [20, 50] }\"",
+            "    :loading=\"loading\"",
+            "    height=\"260\"",
+            "    @query-change=\"handleQueryChange\"",
+            ">",
+            "    <template #item=\"{ row, index }\">",
+            "        <b-box>{{ index + 1 }}. {{ row.name }}</b-box>",
+            "    </template>",
+            "    <template #empty>",
+            "        <b-empty description=\"暂无数据\" />",
+            "    </template>",
+            "</b-list-async>"
+        ],
+        "description": "ListAsync 列表（服务端分页：query-change { skip, take } 协议，listData 为 { result, count } 信封）"
+    },
+    "ListReport 列表（前端分页）": {
+        "prefix": "<b-list-report⚡",
+        "body": [
+            "<b-list-report",
+            "    :list-data=\"rows\"",
+            "    :pagination=\"{ currentSize: 20, pageSizes: [20, 50] }\"",
+            "    height=\"260\"",
+            ">",
+            "    <template #item=\"{ row, index }\">",
+            "        <b-box>{{ index + 1 }}. {{ row.name }}</b-box>",
+            "    </template>",
+            "    <template #empty>",
+            "        <b-empty description=\"暂无数据\" />",
+            "    </template>",
+            "</b-list-report>"
+        ],
+        "description": "ListReport 列表（一次取全量、前端切片分页）"
+    },
+
+    /**
+     * 全能表格
+     */
+    "Grid 全能表格": {
+        "prefix": "<b-grid⚡",
+        "body": [
+            "<b-grid :data=\"rows\" height=\"360\" border>",
+            "    <b-grid-column type=\"seq\" width=\"60\" title=\"序号\" />",
+            "    <b-grid-column field=\"name\" title=\"名称\" min-width=\"160\" />",
+            "    <b-grid-column field=\"status\" title=\"状态\" width=\"100\">",
+            "        <template #default=\"{ row }\">",
+            "            <b-tag :type=\"row.status === 1 ? 'success' : 'info'\">{{ row.status === 1 ? '启用' : '停用' }}</b-tag>",
+            "        </template>",
+            "    </b-grid-column>",
+            "    <b-grid-column title=\"操作\" width=\"100\">",
+            "        <template #default=\"{ row }\">",
+            "            <b-button link type=\"primary\" @click=\"handleEdit(row)\">编辑</b-button>",
+            "        </template>",
+            "    </b-grid-column>",
+            "    <template #empty>",
+            "        <span>暂无记录</span>",
+            "    </template>",
+            "</b-grid>"
+        ],
+        "description": "Grid 全能表格（模板列：b-grid-column 声明列与单元格插槽；也可用 :columns JSON 配置）"
+    },
+    "Grid Column 全能表格列": {
+        "prefix": "<b-grid-column⚡",
+        "body": [
+            "<b-grid-column type=\"text\" field=\"name\" title=\"${1:名称}\" width=\"160\" />"
+        ],
+        "description": "Grid Column 全能表格列（type: seq / checkbox / expand；树形列加 tree-node）"
     },
 
     /**
@@ -206,9 +442,9 @@
         "prefix": "<b-checkbox-group⚡",
         "body": [
             "<b-checkbox-group v-model=\"${1:checkList}\">",
-            "    <b-checkbox label=\"Option 1\" />",
-            "    <b-checkbox label=\"Option 2\" />",
-            "    <b-checkbox label=\"Option 3\" />",
+            "    <b-checkbox value=\"Option 1\">Option 1</b-checkbox>",
+            "    <b-checkbox value=\"Option 2\">Option 2</b-checkbox>",
+            "    <b-checkbox value=\"Option 3\">Option 3</b-checkbox>",
             "</b-checkbox-group>"
         ],
         "description": "Checkbox 多选框组"
@@ -216,14 +452,14 @@
     "Checkbox 多选框": {
         "prefix": "<b-checkbox⚡",
         "body": [
-            "<b-checkbox v-model=\"checked1\" label=\"Option 1\" size=\"large\" />"
+            "<b-checkbox v-model=\"${1:checked}\" value=\"Option 1\">Option 1</b-checkbox>"
         ],
         "description": "Checkbox 多选框"
     },
     "Checkbox Button 按钮样式多选框": {
         "prefix": "<b-checkbox-button⚡",
         "body": [
-            "<b-checkbox-group v-model=\"${1:checkboxGroup1}\">",
+            "<b-checkbox-group v-model=\"${1:checkList}\">",
             "    <b-checkbox-button value=\"New York\">New York</b-checkbox-button>",
             "    <b-checkbox-button value=\"Washington\">Washington</b-checkbox-button>",
             "    <b-checkbox-button value=\"Los Angeles\">Los Angeles</b-checkbox-button>",
@@ -231,19 +467,26 @@
         ],
         "description": "Checkbox Button 按钮样式多选框"
     },
-    "ColorPicker Panel 颜色选择器面板": {
-        "prefix": "<b-color-picker-panel⚡",
+    "Check Tag 可选中标签": {
+        "prefix": "<b-check-tag⚡",
         "body": [
-            "<b-color-picker-panel v-model=\"color\" />"
+            "<b-check-tag :checked=\"${1:checked}\" @change=\"handleChange\">${2:标签文字}</b-check-tag>"
         ],
-        "description": "ColorPicker Panel 颜色选择器面板"
+        "description": "Check Tag 可选中标签"
     },
     "ColorPicker 颜色选择器": {
         "prefix": "<b-color-picker⚡",
         "body": [
-            "<b-color-picker v-model=\"color1\" />"
+            "<b-color-picker v-model=\"${1:color}\" show-alpha />"
         ],
         "description": "ColorPicker 颜色选择器"
+    },
+    "ColorPicker Panel 颜色选择器面板": {
+        "prefix": "<b-color-picker-panel⚡",
+        "body": [
+            "<b-color-picker-panel v-model=\"${1:color}\" />"
+        ],
+        "description": "ColorPicker Panel 颜色选择器面板"
     },
     "Date Picker 日期选择器": {
         "prefix": "<b-date-picker⚡",
@@ -262,73 +505,121 @@
     "Form 表单": {
         "prefix": "<b-form⚡",
         "body": [
-            "<b-form ref=\"formRef\" :model=\"form\" label-width=\"auto\"> ",
-            "    <b-form-item label=\"Activity name\" prop=\"name\">A</b-form-item>",
-            "    <b-form-item label=\"Activity zone\" prop=\"zone\">B</b-form-item>",
-            "    <b-form-item label=\"Activity time\" prop=\"time\">C</b-form-item>",
+            "<b-form ref=\"formRef\" :model=\"form\" :rules=\"rules\" label-width=\"100px\">",
+            "    <b-form-item label=\"名称\" prop=\"name\">",
+            "        <b-input v-model=\"form.name\" placeholder=\"请输入\" clearable />",
+            "    </b-form-item>",
+            "    <b-form-item label=\"类型\" prop=\"type\">",
+            "        <b-select v-model=\"form.type\" placeholder=\"请选择\">",
+            "            <b-option value=\"1\" label=\"类型一\" />",
+            "            <b-option value=\"2\" label=\"类型二\" />",
+            "        </b-select>",
+            "    </b-form-item>",
+            "    <b-form-item label=\"日期\" prop=\"date\">",
+            "        <b-date-picker v-model=\"form.date\" placeholder=\"选择日期\" />",
+            "    </b-form-item>",
+            "    <b-form-item>",
+            "        <b-button type=\"primary\" @click=\"onSubmit\">提交</b-button>",
+            "    </b-form-item>",
             "</b-form>"
         ],
         "description": "Form 表单"
     },
-    "Form 表单项": {
+    "Form Item 表单项": {
         "prefix": "<b-form-item⚡",
         "body": [
-            "<b-form-item label=\"Activity name\" prop=\"name\">A</b-form-item>"
+            "<b-form-item label=\"${1:名称}\" prop=\"${2:name}\">",
+            "    <b-input v-model=\"form.${2:name}\" />",
+            "</b-form-item>"
         ],
-        "description": "Form 表单项"
+        "description": "Form Item 表单项（tabstop 2 在 prop 与字段名间联动）"
     },
     "Input 输入框": {
         "prefix": "<b-input⚡",
         "body": [
-            "<b-input v-model=\"${1:input}\" placeholder=\"请输入\" />"
+            "<b-input v-model=\"${1:input}\" placeholder=\"请输入\" clearable />"
         ],
         "description": "Input 输入框"
     },
     "Input Number 数字输入框": {
         "prefix": "<b-input-number⚡",
         "body": [
-            "<b-input-number v-model=\"value\" :min=\"1\" :max=\"10\" @change=\"handleChange\" />"
+            "<b-input-number v-model=\"${1:value}\" :min=\"1\" :max=\"10\" @change=\"handleChange\" />"
         ],
         "description": "Input Number 数字输入框"
     },
     "InputTag 标签输入框": {
         "prefix": "<b-input-tag⚡",
         "body": [
-            "<b-input-tag v-model=\"input\" placeholder=\"Please input\" aria-label=\"Please click the Enter key after input\" />"
+            "<b-input-tag v-model=\"${1:input}\" placeholder=\"输入后回车确认\" clearable />"
         ],
         "description": "InputTag 标签输入框"
+    },
+    "Option 下拉选项": {
+        "prefix": "<b-option⚡",
+        "body": [
+            "<b-option value=\"${1:1}\" label=\"${2:选项}\" />"
+        ],
+        "description": "Option 下拉选项（配合 b-select 使用）"
+    },
+    "Option Group 下拉选项组": {
+        "prefix": "<b-option-group⚡",
+        "body": [
+            "<b-option-group label=\"${1:分组标题}\">",
+            "    <b-option value=\"1\" label=\"选项一\" />",
+            "    <b-option value=\"2\" label=\"选项二\" />",
+            "</b-option-group>"
+        ],
+        "description": "Option Group 下拉选项组"
     },
     "Radio 单选框": {
         "prefix": "<b-radio⚡",
         "body": [
-            "<b-radio-group v-model=\"radio1\">",
-            "    <b-radio value=\"1\" size=\"large\">Option 1</b-radio>",
-            "    <b-radio value=\"2\" size=\"large\">Option 2</b-radio>",
-            "</b-radio-group>"
+            "<b-radio v-model=\"${1:radio}\" value=\"1\">选项一</b-radio>"
         ],
         "description": "Radio 单选框"
+    },
+    "Radio Group 单选框组": {
+        "prefix": "<b-radio-group⚡",
+        "body": [
+            "<b-radio-group v-model=\"${1:radio}\">",
+            "    <b-radio value=\"1\">选项一</b-radio>",
+            "    <b-radio value=\"2\">选项二</b-radio>",
+            "</b-radio-group>"
+        ],
+        "description": "Radio Group 单选框组"
+    },
+    "Radio Button 按钮样式单选框": {
+        "prefix": "<b-radio-button⚡",
+        "body": [
+            "<b-radio-group v-model=\"${1:radio}\">",
+            "    <b-radio-button value=\"1\">选项一</b-radio-button>",
+            "    <b-radio-button value=\"2\">选项二</b-radio-button>",
+            "</b-radio-group>"
+        ],
+        "description": "Radio Button 按钮样式单选框"
     },
     "Select 选择器": {
         "prefix": "<b-select⚡",
         "body": [
-            "<b-select v-model=\"value\" placeholder=\"请选择\">",
-            "    <b-option label=\"Options1\" value=\"1\" />",
-            "    <b-option label=\"Options2\" value=\"2\" />",
+            "<b-select v-model=\"${1:value}\" placeholder=\"请选择\" clearable>",
+            "    <b-option label=\"选项一\" value=\"1\" />",
+            "    <b-option label=\"选项二\" value=\"2\" />",
             "</b-select>"
         ],
         "description": "Select 选择器"
     },
-    "Virtualized Select 虚拟化选择器": {
+    "Select V2 虚拟化选择器": {
         "prefix": "<b-select-v2⚡",
         "body": [
-            "<b-select-v2 v-model=\"value\" :options=\"options\" placeholder=\"Please select\" size=\"large\" />"
+            "<b-select-v2 v-model=\"${1:value}\" :options=\"options\" placeholder=\"请选择\" filterable />"
         ],
-        "description": "Virtualized Select 虚拟化选择器"
+        "description": "Select V2 虚拟化选择器"
     },
     "Slider 滑块": {
         "prefix": "<b-slider⚡",
         "body": [
-            "<b-slider v-model=\"value1\" />"
+            "<b-slider v-model=\"${1:value}\" />"
         ],
         "description": "Slider 滑块"
     },
@@ -342,59 +633,74 @@
     "TimePicker 时间选择器": {
         "prefix": "<b-time-picker⚡",
         "body": [
-            "<b-time-picker v-model=\"value1\" placeholder=\"Arbitrary time\" />"
+            "<b-time-picker v-model=\"${1:value}\" placeholder=\"选择时间\" />"
         ],
         "description": "TimePicker 时间选择器"
     },
     "TimeSelect 时间选择": {
         "prefix": "<b-time-select⚡",
         "body": [
-            "<b-time-select v-model=\"value\" start=\"08:30\" step=\"00:15\" end=\"18:30\" placeholder=\"Select time\" />"
+            "<b-time-select v-model=\"${1:value}\" start=\"08:30\" step=\"00:15\" end=\"18:30\" placeholder=\"选择时间\" />"
         ],
         "description": "TimeSelect 时间选择"
     },
     "Transfer 穿梭框": {
         "prefix": "<b-transfer⚡",
         "body": [
-            "<b-transfer v-model=\"value\" :data=\"data\" />"
+            "<b-transfer v-model=\"${1:value}\" :data=\"transferData\" filterable />"
         ],
         "description": "Transfer 穿梭框"
     },
     "TreeSelect 树形选择": {
         "prefix": "<b-tree-select⚡",
         "body": [
-            "<b-tree-select v-model=\"value\" :data=\"data\" :render-after-expand=\"false\" />"
+            "<b-tree-select",
+            "    v-model=\"${1:value}\"",
+            "    :data=\"treeData\"",
+            "    :props=\"{ label: 'name', children: 'children' }\"",
+            "    node-key=\"id\"",
+            "    clearable",
+            "/>"
         ],
-        "description": "TreeSelect 树形选择"
+        "description": "TreeSelect 树形选择（继承 b-tree 的 props 配置）"
     },
     "Upload 上传": {
         "prefix": "<b-upload⚡",
         "body": [
             "<b-upload",
             "    v-model:file-list=\"fileList\"",
-            "    class=\"upload-demo\"",
-            "    action=\"https://run.mocky.io/v3/9d059bf9-4660-45f2-925d-ce80ad6c4d15\"",
+            "    action=\"/api/upload\"",
             "    multiple",
-            "    :on-preview=\"handlePreview\"",
-            "    :on-remove=\"handleRemove\"",
-            "    :before-remove=\"beforeRemove\"",
             "    :limit=\"3\"",
             "    :on-exceed=\"handleExceed\"",
-            "  >",
-            "    <b-button type=\"primary\">Click to upload</b-button>",
+            ">",
+            "    <b-button type=\"primary\">点击上传</b-button>",
             "    <template #tip>",
-            "        <div class=\"b-upload__tip\">",
-            "            jpg/png files with a size less than 500KB.",
-            "        </div>",
+            "        <div class=\"upload-tip\">支持 jpg / png，单个文件不超过 10MB</div>",
             "    </template>",
             "</b-upload>"
         ],
         "description": "Upload 上传"
     },
-    "SearchTreeSelect 搜索树选择": {
+    "Search Select 远程搜索选择": {
+        "prefix": "<b-search-select⚡",
+        "body": [
+            "<b-search-select",
+            "    v-model=\"value\"",
+            "    :page-size=\"20\"",
+            "    :width=\"320\"",
+            "    :props=\"{ label: 'materialName', value: 'materialCode' }\"",
+            "    placeholder=\"请选择物料\"",
+            "    search-placeholder=\"输入物料名称搜索\"",
+            "    @load=\"onLoad\"",
+            "/>"
+        ],
+        "description": "Search Select 远程搜索选择（@load { skip, take, keyword }, resolve 服务端协议）"
+    },
+    "Search Tree Select 搜索树选择": {
         "prefix": "<b-search-tree-select⚡",
         "body": [
-            "  <b-search-tree-select",
+            "<b-search-tree-select",
             "    v-model=\"value\"",
             "    :data=\"roots\"",
             "    :page-size=\"20\"",
@@ -403,106 +709,35 @@
             "    style=\"width: 320px\"",
             "    @load=\"onLoad\"",
             "    @load-search=\"onSearch\"",
-            "  />",
-            "  <p style=\"margin-top: 12px\">选中值：{{ value ?? '未选择' }}（数据：真实组织机构 1105 条，同层分页懒加载）</p>"
+            "/>"
         ],
-        "description": "SearchTreeSelect 搜索树选择 · beaver-ui 新增组件（官方示例：基础用法）"
+        "description": "Search Tree Select 搜索树选择"
     },
-    "SearchTreePanel 搜索树面板": {
+    "Search Tree Panel 搜索树面板": {
         "prefix": "<b-search-tree-panel⚡",
         "body": [
-            "  <div style=\"height: 320px; max-width: 320px; border: 1px solid var(--b-border-color); border-radius: 4px\">",
+            "<div style=\"height: 320px; max-width: 320px\">",
             "    <b-search-tree-panel",
-            "      v-model=\"value\"",
-            "      :data=\"roots\"",
-            "      :page-size=\"20\"",
-            "      searchable",
-            "      clearable",
-            "      auto-expand=\"none\"",
-            "      :props=\"{ label: 'name', value: 'id' }\"",
-            "      @load=\"onLoad\"",
-            "      @load-search=\"onSearch\"",
+            "        v-model=\"value\"",
+            "        :data=\"roots\"",
+            "        :page-size=\"20\"",
+            "        searchable",
+            "        clearable",
+            "        auto-expand=\"none\"",
+            "        :props=\"{ label: 'name', value: 'id' }\"",
+            "        @load=\"onLoad\"",
+            "        @load-search=\"onSearch\"",
             "    />",
-            "  </div>",
-            "  <p style=\"margin-top: 12px\">选中值：{{ value ?? '未选择' }}（数据：真实组织机构 1105 条，同层分页懒加载）</p>"
+            "</div>"
         ],
-        "description": "SearchTreePanel 搜索树面板 · beaver-ui 新增组件（官方示例：基础用法）"
+        "description": "Search Tree Panel 搜索树面板"
     },
-    "DateRangePicker 日期范围选择器": {
+    "Date Range Picker 日期范围选择器": {
         "prefix": "<b-date-range-picker⚡",
         "body": [
-            "  <div>",
-            "    <b-date-range-picker v-model=\"value\" @change=\"onChange\" />",
-            "    <p style=\"margin-top: 12px\">当前区间：{{ value.join(' ~ ') }}，命中间：{{ lastType || '无' }}</p>",
-            "  </div>"
+            "<b-date-range-picker v-model=\"range\" @change=\"onChange\" />"
         ],
-        "description": "DateRangePicker 日期范围选择器 · beaver-ui 新增组件（官方示例：基础用法）"
-    },
-    "Radio 单选框（radio-button）": {
-        "prefix": "<b-radio-button⚡",
-        "body": [
-            "  <div class=\"mb-2 ml-4\">",
-            "    <b-radio-group v-model=\"radio1\">",
-            "      <b-radio value=\"1\" size=\"large\">Option 1</b-radio>",
-            "      <b-radio value=\"2\" size=\"large\">Option 2</b-radio>",
-            "    </b-radio-group>",
-            "  </div>",
-            "  <div class=\"my-2 ml-4\">",
-            "    <b-radio-group v-model=\"radio2\">",
-            "      <b-radio value=\"1\">Option 1</b-radio>",
-            "      <b-radio value=\"2\">Option 2</b-radio>",
-            "    </b-radio-group>",
-            "  </div>",
-            "  <div class=\"my-4 ml-4\">",
-            "    <b-radio-group v-model=\"radio3\">",
-            "      <b-radio value=\"1\" size=\"small\">Option 1</b-radio>",
-            "    <!-- … -->"
-        ],
-        "description": "Radio 单选框 · beaver-ui 新增组件（官方示例：基础用法）"
-    },
-    "Radio 单选框（radio-group）": {
-        "prefix": "<b-radio-group⚡",
-        "body": [
-            "  <div class=\"mb-2 ml-4\">",
-            "    <b-radio-group v-model=\"radio1\">",
-            "      <b-radio value=\"1\" size=\"large\">Option 1</b-radio>",
-            "      <b-radio value=\"2\" size=\"large\">Option 2</b-radio>",
-            "    </b-radio-group>",
-            "  </div>",
-            "  <div class=\"my-2 ml-4\">",
-            "    <b-radio-group v-model=\"radio2\">",
-            "      <b-radio value=\"1\">Option 1</b-radio>",
-            "      <b-radio value=\"2\">Option 2</b-radio>",
-            "    </b-radio-group>",
-            "  </div>",
-            "  <div class=\"my-4 ml-4\">",
-            "    <b-radio-group v-model=\"radio3\">",
-            "      <b-radio value=\"1\" size=\"small\">Option 1</b-radio>",
-            "    <!-- … -->"
-        ],
-        "description": "Radio 单选框 · beaver-ui 新增组件（官方示例：基础用法）"
-    },
-    "SearchSelect 远程搜索选择": {
-        "prefix": "<b-search-select⚡",
-        "body": [
-            "\r",
-            "  <div>\r",
-            "    <b-search-select\r",
-            "      v-model=\"value\"\r",
-            "      :page-size=\"20\"\r",
-            "      :width=\"320\"\r",
-            "      :props=\"{\r",
-            "        label: 'materialName',\r",
-            "        value: 'materialCode',\r",
-            "        subLabel: 'materialModel',\r",
-            "        nextLabel: 'materialUnit',\r",
-            "      }\"\r",
-            "      placeholder=\"请选择物料\"\r",
-            "      search-placeholder=\"输入物料名称搜索\"\r",
-            "      @load=\"onLoad\"\r",
-            "    <!-- … -->"
-        ],
-        "description": "SearchSelect 远程搜索选择 · beaver-ui 新增组件（官方示例：基础用法）"
+        "description": "Date Range Picker 日期范围选择器（内置全部 / 本月 / 本季等快捷区间）"
     },
 
     /**
@@ -511,25 +746,24 @@
     "Avatar 头像": {
         "prefix": "<b-avatar⚡",
         "body": [
-            "<b-avatar :size=\"50\" :src=\"circleUrl\" />"
+            "<b-avatar :size=\"40\" :src=\"avatarUrl\" />"
         ],
         "description": "Avatar 头像"
     },
     "Avatar Group 头像组": {
         "prefix": "<b-avatar-group⚡",
         "body": [
-            "<b-avatar-group :max=\"3\">",
-            "    <b-avatar src=\"https://cube.elemecdn.com/0/88/03b0d39583f48206768a7534e55bcpng.png\" />",
-            "    <b-avatar src=\"https://cube.elemecdn.com/0/88/03b0d39583f48206768a7534e55bcpng.png\" />",
+            "<b-avatar-group collapse-avatars :max-collapse-avatars=\"3\">",
+            "    <b-avatar v-for=\"item in users\" :key=\"item.id\" :src=\"item.avatar\" :size=\"40\" />",
             "</b-avatar-group>"
         ],
-        "description": "Avatar Group 头像组"
+        "description": "Avatar Group 头像组（超出部分折叠进 max-collapse-avatars 气泡）"
     },
     "Badge 徽章": {
         "prefix": "<b-badge⚡",
         "body": [
             "<b-badge :value=\"12\">",
-            "    <b-button>comments</b-button>",
+            "    <b-button>消息</b-button>",
             "</b-badge>"
         ],
         "description": "Badge 徽章"
@@ -537,7 +771,7 @@
     "Calendar 日历": {
         "prefix": "<b-calendar⚡",
         "body": [
-            "<b-calendar v-model=\"value\" />"
+            "<b-calendar v-model=\"${1:value}\" />"
         ],
         "description": "Calendar 日历"
     },
@@ -546,274 +780,161 @@
         "body": [
             "<b-carousel height=\"150px\">",
             "    <b-carousel-item v-for=\"item in 4\" :key=\"item\">",
-            "        <h3 class=\"small justify-center\" text=\"2xl\">{{ item }}</h3>",
+            "        <h3 style=\"text-align: center\">{{ item }}</h3>",
             "    </b-carousel-item>",
             "</b-carousel>"
         ],
         "description": "Carousel 走马灯"
     },
+    "Carousel Item 走马灯项": {
+        "prefix": "<b-carousel-item⚡",
+        "body": [
+            "<b-carousel height=\"150px\">",
+            "    <b-carousel-item v-for=\"item in 4\" :key=\"item\">",
+            "        <h3 style=\"text-align: center\">{{ item }}</h3>",
+            "    </b-carousel-item>",
+            "</b-carousel>"
+        ],
+        "description": "Carousel Item 走马灯项（配合 b-carousel 使用）"
+    },
     "Collapse 折叠面板": {
         "prefix": "<b-collapse⚡",
         "body": [
-            "<b-collapse v-model=\"activeNames\" @change=\"handleChange\">",
-            "    <b-collapse-item title=\"Consistency\" name=\"1\">",
-            "        <div>Title</div>",
-            "        <div>Container</div>",
+            "<b-collapse v-model=\"${1:activeNames}\">",
+            "    <b-collapse-item title=\"一致性\" name=\"1\">",
+            "        <div>与现实生活一致</div>",
             "    </b-collapse-item>",
-            "    <b-collapse-item title=\"Feedback\" name=\"2\">",
-            "        <div>Title2</div>",
-            "        <div>Container2</div>",
+            "    <b-collapse-item title=\"反馈\" name=\"2\">",
+            "        <div>操作反馈</div>",
             "    </b-collapse-item>",
             "</b-collapse>"
         ],
         "description": "Collapse 折叠面板"
     },
+    "Collapse Item 折叠面板项": {
+        "prefix": "<b-collapse-item⚡",
+        "body": [
+            "<b-collapse v-model=\"${1:activeNames}\">",
+            "    <b-collapse-item title=\"${2:面板标题}\" name=\"1\">",
+            "        <div>面板内容</div>",
+            "    </b-collapse-item>",
+            "</b-collapse>"
+        ],
+        "description": "Collapse Item 折叠面板项（配合 b-collapse 使用）"
+    },
     "Empty 空状态": {
         "prefix": "<b-empty⚡",
         "body": [
-            "<b-empty description=\"description\" />"
+            "<b-empty description=\"${1:暂无数据}\" :image-size=\"80\" />"
         ],
         "description": "Empty 空状态"
     },
     "Image 图片": {
         "prefix": "<b-image⚡",
         "body": [
-            "<b-image style=\"width: 100px; height: 100px\" :src=\"url\" :fit=\"fit\" />"
+            "<b-image style=\"width: 120px; height: 120px\" :src=\"url\" fit=\"cover\" />"
         ],
-        "description": "Image 图片"
+        "description": "Image 图片（加 :preview-src-list 开启大图预览）"
+    },
+    "Image Viewer 图片查看器": {
+        "prefix": "<b-image-viewer⚡",
+        "body": [
+            "<b-image-viewer :url-list=\"urlList\" teleported hide-on-click-modal @close=\"onClose\" />"
+        ],
+        "description": "Image Viewer 图片查看器"
+    },
+    "Label Extend 溢出提示文本": {
+        "prefix": "<b-label-extend⚡",
+        "body": [
+            "<b-label-extend :content=\"${1:完整文本}\" placeholder=\"${2:暂无数据}\" style=\"width: 100%\" />"
+        ],
+        "description": "Label Extend 溢出提示文本（内容超宽时省略 + 悬浮显示全文）"
     },
     "Pagination 分页": {
         "prefix": "<b-pagination⚡",
         "body": [
-            "<b-pagination layout=\"prev, pager, next\" :total=\"50\" />"
+            "<b-pagination",
+            "    v-model:current-page=\"${1:currentPage}\"",
+            "    v-model:page-size=\"${2:pageSize}\"",
+            "    :total=\"${3:100}\"",
+            "    :page-sizes=\"[10, 20, 50, 100]\"",
+            "    layout=\"total, sizes, prev, pager, next, jumper\"",
+            "/>"
         ],
         "description": "Pagination 分页"
     },
     "Progress 进度条": {
         "prefix": "<b-progress⚡",
         "body": [
-            "<b-progress :percentage=\"100\" status=\"success\" />"
+            "<b-progress :percentage=\"${1:50}\" :stroke-width=\"8\" />"
         ],
         "description": "Progress 进度条"
     },
     "Skeleton 骨架屏": {
         "prefix": "<b-skeleton⚡",
         "body": [
-            "<b-skeleton />"
+            "<b-skeleton :rows=\"3\" animated />"
         ],
         "description": "Skeleton 骨架屏"
+    },
+    "Skeleton Item 骨架屏项": {
+        "prefix": "<b-skeleton-item⚡",
+        "body": [
+            "<b-skeleton-item variant=\"text\" style=\"width: 60%\" />"
+        ],
+        "description": "Skeleton Item 骨架屏项（variant: text / circle / image / button）"
     },
     "Tag 标签": {
         "prefix": "<b-tag⚡",
         "body": [
-            "<b-tag type=\"primary\">Tag 1</b-tag>"
+            "<b-tag type=\"success\">${1:标签文字}</b-tag>"
         ],
         "description": "Tag 标签"
     },
     "Timeline 时间线": {
         "prefix": "<b-timeline⚡",
         "body": [
-            "<b-timeline style=\"max-width: 600px\">",
-            "    <b-timeline-item v-for=\"(activity, index) in activities\" :key=\"index\" :timestamp=\"activity.timestamp\">",
-            "        {{ activity.content }}",
-            "    </b-timeline-item>",
+            "<b-timeline>",
+            "    <b-timeline-item timestamp=\"2026-01-01\">事件一</b-timeline-item>",
+            "    <b-timeline-item timestamp=\"2026-01-02\" type=\"success\">事件二</b-timeline-item>",
             "</b-timeline>"
         ],
         "description": "Timeline 时间线"
     },
+    "Timeline Item 时间线项": {
+        "prefix": "<b-timeline-item⚡",
+        "body": [
+            "<b-timeline>",
+            "    <b-timeline-item timestamp=\"2026-01-01\" placement=\"top\">",
+            "        ${1:事件内容}",
+            "    </b-timeline-item>",
+            "</b-timeline>"
+        ],
+        "description": "Timeline Item 时间线项（配合 b-timeline 使用）"
+    },
     "Tree 树形控件": {
         "prefix": "<b-tree⚡",
         "body": [
-            "<b-tree data=\"data\" :props=\"defaultProps\" @node-click=\"handleNodeClick\" />"
+            "<b-tree",
+            "    :data=\"treeData\"",
+            "    :props=\"{ label: 'name', children: 'children' }\"",
+            "    node-key=\"id\"",
+            "    default-expand-all",
+            "    @node-click=\"handleNodeClick\"",
+            "/>"
         ],
         "description": "Tree 树形控件"
     },
     "Tree V2 虚拟化树形控件": {
         "prefix": "<b-tree-v2⚡",
         "body": [
-            "<b-tree-v2 style=\"max-width: 600px\" :data=\"data\" :props=\"props\" :height=\"208\" />"
+            "<b-tree-v2",
+            "    :data=\"treeData\"",
+            "    :props=\"{ label: 'name', children: 'children' }\"",
+            "    :height=\"240\"",
+            "/>"
         ],
         "description": "Tree V2 虚拟化树形控件"
-    },
-    "Carousel 走马灯（carousel-item）": {
-        "prefix": "<b-carousel-item⚡",
-        "body": [
-            "  <div class=\"block text-center\">",
-            "    <span class=\"demonstration\">",
-            "      Switch when indicator is hovered (default)",
-            "    </span>",
-            "    <b-carousel height=\"150px\">",
-            "      <b-carousel-item v-for=\"item in 4\" :key=\"item\">",
-            "        <h3 class=\"small justify-center\" text=\"2xl\">{{ item }}</h3>",
-            "      </b-carousel-item>",
-            "    </b-carousel>",
-            "  </div>",
-            "  <div class=\"block text-center\" m=\"t-4\">",
-            "    <span class=\"demonstration\">Switch when indicator is clicked</span>",
-            "    <b-carousel trigger=\"click\" height=\"150px\">",
-            "      <b-carousel-item v-for=\"item in 4\" :key=\"item\">",
-            "        <h3 class=\"small justify-center\" text=\"2xl\">{{ item }}</h3>",
-            "    <!-- … -->"
-        ],
-        "description": "Carousel 走马灯 · beaver-ui 新增组件（官方示例：基础用法）"
-    },
-    "Collapse 折叠面板（collapse-item）": {
-        "prefix": "<b-collapse-item⚡",
-        "body": [
-            "  <div class=\"demo-collapse\">",
-            "    <b-collapse v-model=\"activeNames\" @change=\"handleChange\">",
-            "      <b-collapse-item title=\"Consistency\" name=\"1\">",
-            "        <div>",
-            "          Consistent with real life: in line with the process and logic of real",
-            "          life, and comply with languages and habits that the users are used to;",
-            "        </div>",
-            "        <div>",
-            "          Consistent within interface: all elements should be consistent, such",
-            "          as: design style, icons and texts, position of elements, etc.",
-            "        </div>",
-            "      </b-collapse-item>",
-            "      <b-collapse-item title=\"Feedback\" name=\"2\">",
-            "        <div>",
-            "          Operation feedback: enable the users to clearly perceive their",
-            "    <!-- … -->"
-        ],
-        "description": "Collapse 折叠面板 · beaver-ui 新增组件（官方示例：基础用法）"
-    },
-    "List 列表": {
-        "prefix": "<b-list⚡",
-        "body": [
-            "  <b-list :data=\"rows\" item-key=\"id\" height=\"260px\" :item-props=\"{ border: true, paddingSize: 'default', width: '260px' }\">",
-            "    <template #item=\"{ row }\">",
-            "      <div class=\"demo-row-card\">",
-            "        <span class=\"demo-row-title\">{{ row.name }}</span>",
-            "        <span class=\"demo-row-desc\">{{ row.desc }}</span>",
-            "      </div>"
-        ],
-        "description": "List 列表 · beaver-ui 新增组件（官方示例：基础用法）"
-    },
-    "List 列表（list-only）": {
-        "prefix": "<b-list-only⚡",
-        "body": [
-            "  <b-list :data=\"rows\" item-key=\"id\" height=\"260px\" :item-props=\"{ border: true, paddingSize: 'default', width: '260px' }\">",
-            "    <template #item=\"{ row }\">",
-            "      <div class=\"demo-row-card\">",
-            "        <span class=\"demo-row-title\">{{ row.name }}</span>",
-            "        <span class=\"demo-row-desc\">{{ row.desc }}</span>",
-            "      </div>"
-        ],
-        "description": "List 列表 · beaver-ui 新增组件（官方示例：基础用法）"
-    },
-    "List 列表（list-async）": {
-        "prefix": "<b-list-async⚡",
-        "body": [
-            "  <b-list :data=\"rows\" item-key=\"id\" height=\"260px\" :item-props=\"{ border: true, paddingSize: 'default', width: '260px' }\">",
-            "    <template #item=\"{ row }\">",
-            "      <div class=\"demo-row-card\">",
-            "        <span class=\"demo-row-title\">{{ row.name }}</span>",
-            "        <span class=\"demo-row-desc\">{{ row.desc }}</span>",
-            "      </div>"
-        ],
-        "description": "List 列表 · beaver-ui 新增组件（官方示例：基础用法）"
-    },
-    "List 列表（list-report）": {
-        "prefix": "<b-list-report⚡",
-        "body": [
-            "  <b-list :data=\"rows\" item-key=\"id\" height=\"260px\" :item-props=\"{ border: true, paddingSize: 'default', width: '260px' }\">",
-            "    <template #item=\"{ row }\">",
-            "      <div class=\"demo-row-card\">",
-            "        <span class=\"demo-row-title\">{{ row.name }}</span>",
-            "        <span class=\"demo-row-desc\">{{ row.desc }}</span>",
-            "      </div>"
-        ],
-        "description": "List 列表 · beaver-ui 新增组件（官方示例：基础用法）"
-    },
-    "LabelExtend 溢出提示文本": {
-        "prefix": "<b-label-extend⚡",
-        "body": [
-            "  <div style=\"max-width: 420px\">",
-            "    <b-filter-item label=\"组织机构\" :label-width=\"90\">",
-            "      <b-label-extend",
-            "        content=\"中铁十四局集团第三工程有限公司\"",
-            "        style=\"width: 100%\"",
-            "      />",
-            "    </b-filter-item>",
-            "    <b-filter-item label=\"超长名称（悬浮查看完整）\" :label-width=\"160\">",
-            "      <b-label-extend",
-            "        content=\"甘肃路桥建设集团有限公司静庄智慧工地平台项目部的超长组织机构全称文本\"",
-            "        style=\"width: 100%\"",
-            "      />",
-            "    </b-filter-item>",
-            "    <b-filter-item label=\"空值占位\" :label-width=\"90\">",
-            "      <b-label-extend content=\"\" placeholder=\"暂无数据\" style=\"width: 100%\" />",
-            "    <!-- … -->"
-        ],
-        "description": "LabelExtend 溢出提示文本 · beaver-ui 新增组件（官方示例：基础用法）"
-    },
-    "Grid 全能表格": {
-        "prefix": "<b-grid⚡",
-        "body": [
-            "  <b-grid :data=\"rows\" :columns=\"columns\" height=\"240\" border>",
-            "    <template #empty>暂无记录"
-        ],
-        "description": "Grid 全能表格 · beaver-ui 新增组件（官方示例：基础用法）"
-    },
-    "Grid 全能表格（grid-column）": {
-        "prefix": "<b-grid-column⚡",
-        "body": [
-            "  <b-grid :data=\"rows\" :columns=\"columns\" height=\"240\" border>",
-            "    <template #empty>暂无记录"
-        ],
-        "description": "Grid 全能表格 · beaver-ui 新增组件（官方示例：基础用法）"
-    },
-    "Tree 树形控件（tree-table）": {
-        "prefix": "<b-tree-table⚡",
-        "body": [
-            "  <b-tree",
-            "    style=\"max-width: 600px\"",
-            "    :data=\"data\"",
-            "    :props=\"defaultProps\"",
-            "    @node-click=\"handleNodeClick\"",
-            "  />"
-        ],
-        "description": "Tree 树形控件 · beaver-ui 新增组件（官方示例：基础用法）"
-    },
-    "Image 图片（image-viewer）": {
-        "prefix": "<b-image-viewer⚡",
-        "body": [
-            "  <div class=\"demo-image\">",
-            "    <div v-for=\"fit in fits\" :key=\"fit\" class=\"block\">",
-            "      <span class=\"demonstration\">{{ fit }}</span>",
-            "      <b-image style=\"width: 100px; height: 100px\" :src=\"url\" :fit=\"fit\" />",
-            "    </div>",
-            "  </div>"
-        ],
-        "description": "Image 图片 · beaver-ui 新增组件（官方示例：基础用法）"
-    },
-    "Skeleton 骨架屏（skeleton-item）": {
-        "prefix": "<b-skeleton-item⚡",
-        "body": [
-            "  <b-skeleton />",
-            "  <br />",
-            "  <b-skeleton style=\"--b-skeleton-circle-size: 100px\">",
-            "    <template #template>",
-            "      <b-skeleton-item variant=\"circle\" />"
-        ],
-        "description": "Skeleton 骨架屏 · beaver-ui 新增组件（官方示例：基础用法）"
-    },
-    "Timeline 时间线（timeline-item）": {
-        "prefix": "<b-timeline-item⚡",
-        "body": [
-            "  <b-timeline>",
-            "    <b-timeline-item",
-            "      v-for=\"(activity, index) in activities\"",
-            "      :key=\"index\"",
-            "      :timestamp=\"activity.timestamp\"",
-            "    >",
-            "      {{ activity.content }}",
-            "    </b-timeline-item>",
-            "  </b-timeline>"
-        ],
-        "description": "Timeline 时间线 · beaver-ui 新增组件（官方示例：基础用法）"
     },
 
     /**
@@ -823,16 +944,25 @@
         "prefix": "<b-anchor⚡",
         "body": [
             "<b-anchor :offset=\"70\">",
-            "    <b-anchor-link :href=\"`#${locale['basic-usage']}`\"> {{ locale['Basic Usage'] }} </b-anchor-link>",
-            "    <b-anchor-link :href=\"`#${locale['scroll-container']}`\"> {{ locale['Scroll Container'] }} </b-anchor-link>",
+            "    <b-anchor-link href=\"#section-1\" title=\"章节一\" />",
+            "    <b-anchor-link href=\"#section-2\" title=\"章节二\" />",
             "</b-anchor>"
         ],
         "description": "Anchor 锚点"
     },
+    "Anchor Link 锚点链接": {
+        "prefix": "<b-anchor-link⚡",
+        "body": [
+            "<b-anchor :offset=\"70\">",
+            "    <b-anchor-link href=\"#section-1\" title=\"${1:章节标题}\" />",
+            "</b-anchor>"
+        ],
+        "description": "Anchor Link 锚点链接（配合 b-anchor 使用）"
+    },
     "Backtop 回到顶部": {
         "prefix": "<b-backtop⚡",
         "body": [
-            "<b-backtop :right=\"100\" :bottom=\"100\" />"
+            "<b-backtop :right=\"40\" :bottom=\"40\" :visibility-height=\"200\" />"
         ],
         "description": "Backtop 回到顶部"
     },
@@ -840,191 +970,142 @@
         "prefix": "<b-breadcrumb⚡",
         "body": [
             "<b-breadcrumb separator=\"/\">",
-            "    <b-breadcrumb-item :to=\"{ path: '/' }\">homepage</b-breadcrumb-item>",
-            "    <b-breadcrumb-item>",
-            "        <a href=\"/\">promotion management</a>",
-            "    </b-breadcrumb-item>",
-            "    <b-breadcrumb-item>promotion list</b-breadcrumb-item>",
-            "    <b-breadcrumb-item>promotion detail</b-breadcrumb-item>",
+            "    <b-breadcrumb-item :to=\"{ path: '/' }\">首页</b-breadcrumb-item>",
+            "    <b-breadcrumb-item>列表</b-breadcrumb-item>",
+            "    <b-breadcrumb-item>详情</b-breadcrumb-item>",
             "</b-breadcrumb>"
         ],
         "description": "Breadcrumb 面包屑"
     },
+    "Breadcrumb Item 面包屑项": {
+        "prefix": "<b-breadcrumb-item⚡",
+        "body": [
+            "<b-breadcrumb separator=\"/\">",
+            "    <b-breadcrumb-item :to=\"{ path: '/' }\">首页</b-breadcrumb-item>",
+            "    <b-breadcrumb-item>${1:当前页}</b-breadcrumb-item>",
+            "</b-breadcrumb>"
+        ],
+        "description": "Breadcrumb Item 面包屑项（配合 b-breadcrumb 使用）"
+    },
     "Dropdown 下拉菜单": {
         "prefix": "<b-dropdown⚡",
         "body": [
-            "<b-dropdown>",
-            "    <span class=\"b-dropdown-link\">",
-            "        Dropdown List",
-            "        <b-icon class=\"b-icon--right\">",
-            "            <arrow-down />",
-            "        </b-icon>",
-            "    </span>",
+            "<b-dropdown @command=\"handleCommand\">",
+            "    <b-button type=\"primary\">更多操作</b-button>",
             "    <template #dropdown>",
             "        <b-dropdown-menu>",
-            "            <b-dropdown-item>Action 1</b-dropdown-item>",
-            "            <b-dropdown-item>Action 2</b-dropdown-item>",
-            "            <b-dropdown-item>Action 3</b-dropdown-item>",
-            "            <b-dropdown-item disabled>Action 4</b-dropdown-item>",
-            "            <b-dropdown-item divided>Action 5</b-dropdown-item>",
+            "            <b-dropdown-item command=\"edit\">编辑</b-dropdown-item>",
+            "            <b-dropdown-item command=\"delete\" divided>删除</b-dropdown-item>",
             "        </b-dropdown-menu>",
             "    </template>",
             "</b-dropdown>"
         ],
         "description": "Dropdown 下拉菜单"
     },
+    "Dropdown Item 下拉菜单项": {
+        "prefix": "<b-dropdown-item⚡",
+        "body": [
+            "<b-dropdown @command=\"handleCommand\">",
+            "    <b-button type=\"primary\">更多操作</b-button>",
+            "    <template #dropdown>",
+            "        <b-dropdown-menu>",
+            "            <b-dropdown-item command=\"edit\">编辑</b-dropdown-item>",
+            "            <b-dropdown-item command=\"delete\" divided>删除</b-dropdown-item>",
+            "        </b-dropdown-menu>",
+            "    </template>",
+            "</b-dropdown>"
+        ],
+        "description": "Dropdown Item 下拉菜单项（配合 b-dropdown 使用）"
+    },
+    "Dropdown Menu 下拉菜单列表": {
+        "prefix": "<b-dropdown-menu⚡",
+        "body": [
+            "<b-dropdown @command=\"handleCommand\">",
+            "    <b-button type=\"primary\">更多操作</b-button>",
+            "    <template #dropdown>",
+            "        <b-dropdown-menu>",
+            "            <b-dropdown-item command=\"edit\">编辑</b-dropdown-item>",
+            "            <b-dropdown-item command=\"delete\" divided>删除</b-dropdown-item>",
+            "        </b-dropdown-menu>",
+            "    </template>",
+            "</b-dropdown>"
+        ],
+        "description": "Dropdown Menu 下拉菜单列表（配合 b-dropdown 使用）"
+    },
     "Menu 菜单": {
         "prefix": "<b-menu⚡",
         "body": [
-            "<b-menu :default-active=\"activeIndex\" class=\"b-menu-demo\" mode=\"horizontal\" @select=\"handleSelect\">",
-            "    <b-menu-item index=\"1\">Processing Center</b-menu-item>",
+            "<b-menu mode=\"horizontal\" :default-active=\"activeIndex\" @select=\"handleSelect\">",
+            "    <b-menu-item index=\"1\">处理中心</b-menu-item>",
             "    <b-sub-menu index=\"2\">",
-            "        <template #title>Workspace</template>",
-            "        <b-menu-item index=\"2-1\">item one</b-menu-item>",
-            "        <b-menu-item index=\"2-2\">item two</b-menu-item>",
-            "        <b-menu-item index=\"2-3\">item three</b-menu-item>",
-            "        <b-sub-menu index=\"2-4\">",
-            "            <template #title>item four</template>",
-            "            <b-menu-item index=\"2-4-1\">item one</b-menu-item>",
-            "            <b-menu-item index=\"2-4-2\">item two</b-menu-item>",
-            "            <b-menu-item index=\"2-4-3\">item three</b-menu-item>",
-            "        </b-sub-menu>",
+            "        <template #title>工作台</template>",
+            "        <b-menu-item index=\"2-1\">选项一</b-menu-item>",
+            "        <b-menu-item index=\"2-2\">选项二</b-menu-item>",
             "    </b-sub-menu>",
-            "    <b-menu-item index=\"3\" disabled>Info</b-menu-item>",
-            "    <b-menu-item index=\"4\">Orders</b-menu-item>",
+            "    <b-menu-item index=\"3\" disabled>信息</b-menu-item>",
             "</b-menu>"
         ],
         "description": "Menu 菜单"
     },
-    "Steps 步骤条": {
-        "prefix": "<b-steps⚡",
-        "body": [
-            "<b-steps :active=\"active\" finish-status=\"success\">",
-            "    <b-step title=\"Step 1\" />",
-            "    <b-step title=\"Step 2\" />",
-            "    <b-step title=\"Step 3\" />",
-            "</b-steps>"
-        ],
-        "description": "Steps 步骤条"
-    },
-    "Breadcrumb 面包屑（breadcrumb-item）": {
-        "prefix": "<b-breadcrumb-item⚡",
-        "body": [
-            "  <b-breadcrumb separator=\"/\">",
-            "    <b-breadcrumb-item :to=\"{ path: '/' }\">homepage</b-breadcrumb-item>",
-            "    <b-breadcrumb-item>",
-            "      <a href=\"/\">promotion management</a>",
-            "    </b-breadcrumb-item>",
-            "    <b-breadcrumb-item>promotion list</b-breadcrumb-item>",
-            "    <b-breadcrumb-item>promotion detail</b-breadcrumb-item>",
-            "  </b-breadcrumb>"
-        ],
-        "description": "Breadcrumb 面包屑 · beaver-ui 新增组件（官方示例：基础用法）"
-    },
-    "Dropdown 下拉菜单（dropdown-item）": {
-        "prefix": "<b-dropdown-item⚡",
-        "body": [
-            "  <b-dropdown>",
-            "    <span class=\"b-dropdown-link\">",
-            "      Dropdown List",
-            "      <b-icon class=\"b-icon--right\">",
-            "        <arrow-down />",
-            "      </b-icon>",
-            "    </span>",
-            "    <template #dropdown>",
-            "      <b-dropdown-menu>",
-            "        <b-dropdown-item>Action 1</b-dropdown-item>",
-            "        <b-dropdown-item>Action 2</b-dropdown-item>",
-            "        <b-dropdown-item>Action 3</b-dropdown-item>",
-            "        <b-dropdown-item disabled>Action 4</b-dropdown-item>",
-            "        <b-dropdown-item divided>Action 5</b-dropdown-item>",
-            "      </b-dropdown-menu>"
-        ],
-        "description": "Dropdown 下拉菜单 · beaver-ui 新增组件（官方示例：基础用法）"
-    },
-    "Dropdown 下拉菜单（dropdown-menu）": {
-        "prefix": "<b-dropdown-menu⚡",
-        "body": [
-            "  <b-dropdown>",
-            "    <span class=\"b-dropdown-link\">",
-            "      Dropdown List",
-            "      <b-icon class=\"b-icon--right\">",
-            "        <arrow-down />",
-            "      </b-icon>",
-            "    </span>",
-            "    <template #dropdown>",
-            "      <b-dropdown-menu>",
-            "        <b-dropdown-item>Action 1</b-dropdown-item>",
-            "        <b-dropdown-item>Action 2</b-dropdown-item>",
-            "        <b-dropdown-item>Action 3</b-dropdown-item>",
-            "        <b-dropdown-item disabled>Action 4</b-dropdown-item>",
-            "        <b-dropdown-item divided>Action 5</b-dropdown-item>",
-            "      </b-dropdown-menu>"
-        ],
-        "description": "Dropdown 下拉菜单 · beaver-ui 新增组件（官方示例：基础用法）"
-    },
-    "Menu 菜单（menu-item）": {
+    "Menu Item 菜单项": {
         "prefix": "<b-menu-item⚡",
         "body": [
-            "  <b-menu",
-            "    :default-active=\"activeIndex\"",
-            "    class=\"b-menu-demo\"",
-            "    mode=\"horizontal\"",
-            "    @select=\"handleSelect\"",
-            "  >",
-            "    <b-menu-item index=\"1\">Processing Center</b-menu-item>",
-            "    <b-sub-menu index=\"2\">",
-            "      <template #title>Workspace"
+            "<b-menu mode=\"horizontal\" :default-active=\"activeIndex\" @select=\"handleSelect\">",
+            "    <b-menu-item index=\"1\">处理中心</b-menu-item>",
+            "    <b-menu-item index=\"2\">消息</b-menu-item>",
+            "</b-menu>"
         ],
-        "description": "Menu 菜单 · beaver-ui 新增组件（官方示例：顶栏）"
+        "description": "Menu Item 菜单项（配合 b-menu 使用）"
     },
-    "Menu 菜单（menu-item-group）": {
+    "Menu Item Group 菜单分组": {
         "prefix": "<b-menu-item-group⚡",
         "body": [
-            "  <b-menu",
-            "    :default-active=\"activeIndex\"",
-            "    class=\"b-menu-demo\"",
-            "    mode=\"horizontal\"",
-            "    @select=\"handleSelect\"",
-            "  >",
-            "    <b-menu-item index=\"1\">Processing Center</b-menu-item>",
-            "    <b-sub-menu index=\"2\">",
-            "      <template #title>Workspace"
+            "<b-menu :default-active=\"activeIndex\" @select=\"handleSelect\">",
+            "    <b-menu-item-group title=\"分组一\">",
+            "        <b-menu-item index=\"1-1\">选项一</b-menu-item>",
+            "        <b-menu-item index=\"1-2\">选项二</b-menu-item>",
+            "    </b-menu-item-group>",
+            "</b-menu>"
         ],
-        "description": "Menu 菜单 · beaver-ui 新增组件（官方示例：顶栏）"
+        "description": "Menu Item Group 菜单分组（配合 b-menu 使用）"
     },
     "Navigation 页面导航": {
         "prefix": "<b-navigation⚡",
         "body": [
-            "  <div class=\"nav-demo\">",
-            "    <b-navigation :routers=\"routers\" />",
-            "    <b-navigation :routers=\"routers\" separator=\">\" style=\"margin-top: 12px\" />",
-            "    <b-navigation :routers=\"objectRouters\" style=\"margin-top: 12px\" />",
-            "  </div>"
+            "<b-navigation :routers=\"routers\" />"
         ],
-        "description": "Navigation 页面导航 · beaver-ui 新增组件（官方示例：基础用法）"
+        "description": "Navigation 页面导航"
     },
-    "Anchor 锚点（anchor-link）": {
-        "prefix": "<b-anchor-link⚡",
+    "Steps 步骤条": {
+        "prefix": "<b-steps⚡",
         "body": [
-            "  <b-anchor :offset=\"70\">",
-            "    <b-anchor-link :href=\"`#$${locale['basic-usage']}`\">",
-            "      {{ locale['Basic Usage'] }}",
-            "    </b-anchor-link>",
-            "    <b-anchor-link :href=\"`#$${locale['horizontal-mode']}`\">",
-            "      {{ locale['Horizontal Mode'] }}",
-            "    </b-anchor-link>",
-            "    <b-anchor-link :href=\"`#$${locale['scroll-container']}`\">",
-            "      {{ locale['Scroll Container'] }}",
-            "    </b-anchor-link>",
-            "    <b-anchor-link :href=\"`#$${locale['anchor-api']}`\">",
-            "      {{ locale['Anchor API'] }}",
-            "      <template #sub-link>",
-            "        <b-anchor-link :href=\"`#$${locale['anchor-attributes']}`\">",
-            "          {{ locale['Anchor Attributes'] }}",
-            "    <!-- … -->"
+            "<b-steps :active=\"${1:active}\" finish-status=\"success\">",
+            "    <b-step title=\"步骤一\" description=\"基本信息\" />",
+            "    <b-step title=\"步骤二\" description=\"详细信息\" />",
+            "</b-steps>"
         ],
-        "description": "Anchor 锚点 · beaver-ui 新增组件（官方示例：基础用法）"
+        "description": "Steps 步骤条"
+    },
+    "Step 步骤条项": {
+        "prefix": "<b-step⚡",
+        "body": [
+            "<b-steps :active=\"${1:active}\" finish-status=\"success\">",
+            "    <b-step title=\"${2:步骤标题}\" description=\"描述信息\" />",
+            "</b-steps>"
+        ],
+        "description": "Step 步骤条项（配合 b-steps 使用）"
+    },
+    "Sub Menu 子菜单": {
+        "prefix": "<b-sub-menu⚡",
+        "body": [
+            "<b-menu :default-active=\"activeIndex\" @select=\"handleSelect\">",
+            "    <b-sub-menu index=\"1\">",
+            "        <template #title>子菜单</template>",
+            "        <b-menu-item index=\"1-1\">选项一</b-menu-item>",
+            "    </b-sub-menu>",
+            "</b-menu>"
+        ],
+        "description": "Sub Menu 子菜单（配合 b-menu 使用）"
     },
 
     /**
@@ -1033,20 +1114,18 @@
     "Alert 提示": {
         "prefix": "<b-alert⚡",
         "body": [
-            "<b-alert title=\"Success alert\" type=\"success\" />"
+            "<b-alert title=\"${1:成功提示}\" type=\"success\" show-icon />"
         ],
         "description": "Alert 提示"
     },
     "Dialog 对话框": {
         "prefix": "<b-dialog⚡",
         "body": [
-            "<b-dialog v-model=\"dialogVisible\" title=\"Tips\" width=\"500\" :before-close=\"handleClose\">",
-            "    <span>This is a message</span>",
+            "<b-dialog v-model=\"${1:dialogVisible}\" title=\"${2:对话框标题}\" width=\"600px\">",
+            "    <span>对话框内容</span>",
             "    <template #footer>",
-            "        <div class=\"dialog-footer\">",
-            "            <b-button @click=\"dialogVisible = false\">Cancel</b-button>",
-            "            <b-button type=\"primary\" @click=\"dialogVisible = false\"> Confirm </b-button>",
-            "        </div>",
+            "        <b-button @click=\"dialogVisible = false\">取消</b-button>",
+            "        <b-button type=\"primary\" @click=\"onConfirm\">确定</b-button>",
             "    </template>",
             "</b-dialog>"
         ],
@@ -1055,8 +1134,12 @@
     "Drawer 抽屉": {
         "prefix": "<b-drawer⚡",
         "body": [
-            "<b-drawer v-model=\"drawer\" title=\"I am the title\" :direction=\"direction\" :before-close=\"handleClose\">",
-            "    <span>Hi, there!</span>",
+            "<b-drawer v-model=\"${1:drawerVisible}\" title=\"${2:抽屉标题}\" size=\"480px\" direction=\"rtl\">",
+            "    <span>抽屉内容</span>",
+            "    <template #footer>",
+            "        <b-button @click=\"drawerVisible = false\">取消</b-button>",
+            "        <b-button type=\"primary\" @click=\"onConfirm\">确定</b-button>",
+            "    </template>",
             "</b-drawer>"
         ],
         "description": "Drawer 抽屉"
@@ -1064,9 +1147,9 @@
     "Popconfirm 气泡确认框": {
         "prefix": "<b-popconfirm⚡",
         "body": [
-            "<b-popconfirm class=\"box-item\" title=\"Top Left prompts info\" placement=\"top-start\">",
+            "<b-popconfirm title=\"确认删除？\" confirm-button-text=\"确定\" cancel-button-text=\"取消\" @confirm=\"handleConfirm\">",
             "    <template #reference>",
-            "        <b-button>top-start</b-button>",
+            "        <b-button type=\"danger\" plain>删除</b-button>",
             "    </template>",
             "</b-popconfirm>"
         ],
@@ -1075,10 +1158,11 @@
     "Popover 弹出框": {
         "prefix": "<b-popover⚡",
         "body": [
-            "<b-popover class=\"box-item\" title=\"Title\" content=\"Top Left prompts info\" placement=\"top-start\">",
+            "<b-popover placement=\"top-start\" title=\"${1:标题}\" :width=\"240\" trigger=\"hover\">",
             "    <template #reference>",
-            "        <b-button>top-start</b-button>",
+            "        <b-button>悬浮查看</b-button>",
             "    </template>",
+            "    ${2:弹出内容}",
             "</b-popover>"
         ],
         "description": "Popover 弹出框"
@@ -1086,8 +1170,8 @@
     "Tooltip 文字提示": {
         "prefix": "<b-tooltip⚡",
         "body": [
-            "<b-tooltip class=\"box-item\" effect=\"dark\" content=\"Top Left prompts info\" placement=\"top-start\">",
-            "    <b-button>top-start</b-button>",
+            "<b-tooltip placement=\"top\" content=\"${1:提示内容}\">",
+            "    <b-button>悬浮提示</b-button>",
             "</b-tooltip>"
         ],
         "description": "Tooltip 文字提示"
@@ -1099,8 +1183,8 @@
     "Watermark 水印": {
         "prefix": "<b-watermark⚡",
         "body": [
-            "<b-watermark :font=\"font\">",
-            "    <div style=\"height: 500px\" />",
+            "<b-watermark content=\"Beaver UI\" :rotate=\"-22\" :gap=\"[100, 100]\">",
+            "    <div style=\"height: 300px\" />",
             "</b-watermark>"
         ],
         "description": "Watermark 水印"
@@ -1112,11 +1196,10 @@
     "Config Provider 全局配置": {
         "prefix": "<b-config-provider⚡",
         "body": [
-            "<b-config-provider :locale=\"locale\" :button=\"{ autoInsertSpace: true }\">",
-            "    $1",
+            "<b-config-provider :locale=\"zhCn\" size=\"default\" :z-index=\"3000\">",
+            "    $0",
             "</b-config-provider>"
         ],
         "description": "Config Provider 全局配置"
     }
-
 }
